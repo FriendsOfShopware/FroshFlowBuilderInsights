@@ -11,6 +11,9 @@ use Frosh\Tools\Components\Health\SettingsResult;
 
 class FlowExecutionErrorChecker implements CheckerInterface, HealthCheckerInterface
 {
+    /** Shared with FlowExecutionErrorIntegrityChecker, so the system status can list the affected flows. */
+    public const ID = 'flow-execution-failed';
+
     public function __construct(
         private readonly Connection $connection,
     ) {
@@ -18,17 +21,17 @@ class FlowExecutionErrorChecker implements CheckerInterface, HealthCheckerInterf
 
     public function collect(HealthCollection $collection): void
     {
-        $numberOfFailedFlows = $this->connection->fetchOne('SELECT COUNT(*) FROM frosh_flow_state WHERE state = :errorState LIMIT 1;', [
+        $numberOfFailedFlows = (int) $this->connection->fetchOne('SELECT COUNT(*) FROM frosh_flow_state WHERE state = :errorState;', [
             'errorState' => FlowSubscriber::FLOW_STATE_ERROR,
         ]);
 
         if ($numberOfFailedFlows > 0) {
             $collection->add(
                 SettingsResult::warning(
-                    'flow-execution-failed',
+                    self::ID,
                     'Some flow executions have failed',
-                    $numberOfFailedFlows,
-                    0
+                    (string) $numberOfFailedFlows,
+                    '0'
                 )
             );
         }

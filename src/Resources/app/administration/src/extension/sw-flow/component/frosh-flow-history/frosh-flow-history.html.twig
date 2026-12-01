@@ -4,6 +4,24 @@
         :title="$tc('frosh-flow-builder-insights.history.cardTitle')"
         position-identifier="sw-flow-frosh-history-list"
     >
+        <template #toolbar>
+            <div
+                v-if="openErrorCount > 0"
+                class="frosh-flow-history__toolbar"
+                style="display: flex; justify-content: flex-end;"
+            >
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    :disabled="isResolving"
+                    :is-loading="isResolving"
+                    @click="markAllResolved"
+                >
+                    {{ $tc('frosh-flow-builder-insights.history.actions.markAllResolved', openErrorCount, { count: openErrorCount }) }}
+                </mt-button>
+            </div>
+        </template>
+
         <template #grid>
             <sw-one-to-many-grid
                 v-if="flow"
@@ -72,6 +90,13 @@
                 <template #actions="{ item }">
                     <sw-context-menu-item @click="openDetailsModal(item)">
                         {{ $tc('frosh-flow-builder-insights.history.actions.showDetails') }}
+                    </sw-context-menu-item>
+                    <sw-context-menu-item
+                        v-if="item.state === 'error'"
+                        :disabled="isResolving"
+                        @click="markResolved(item)"
+                    >
+                        {{ $tc('frosh-flow-builder-insights.history.actions.markResolved') }}
                     </sw-context-menu-item>
                 </template>
             </sw-one-to-many-grid>

@@ -10,10 +10,17 @@
             },
             "state": {
                 "success": "Erfolgreich",
-                "error": "Fehlgeschlagen"
+                "error": "Fehlgeschlagen",
+                "resolved": "Erledigt"
             },
             "actions": {
-                "showDetails": "Details anzeigen"
+                "showDetails": "Details anzeigen",
+                "markResolved": "Als erledigt markieren",
+                "markAllResolved": "Fehler als erledigt markieren | Alle {count} Fehler als erledigt markieren"
+            },
+            "notification": {
+                "resolved": "Die Fehler sind als erledigt markiert.",
+                "resolveFailed": "Die Fehler konnten nicht als erledigt markiert werden."
             }
         },
         "dataModal": {
@@ -23,6 +30,28 @@
             "errorLine": "Zeile",
             "errorFile": "Datei",
             "errorMessage": "Nachricht"
+        }
+    },
+    "frosh-tools": {
+        "tabs": {
+            "index": {
+                "recommendations": {
+                    "flow-execution-failed": {
+                        "title": "Fehlgeschlagene Flow-Ausführungen",
+                        "description": "Mindestens ein Flow ist bei der Ausführung gescheitert. „Aktuell“ nennt die Zahl der Fehler, die Liste darunter die betroffenen Flows.",
+                        "solution": "Den Flow in der Liste öffnen und den Reiter „Verlauf“ wählen. „Details anzeigen“ zeigt den Fehler. Ist er geprüft oder behoben, „Als erledigt markieren“ oder „Alle Fehler als erledigt markieren“ wählen, danach ist die Meldung weg."
+                    }
+                }
+            },
+            "data-integrity": {
+                "recommendations": {
+                    "flow-execution-failed": {
+                        "title": "Flows mit fehlgeschlagenen Ausführungen",
+                        "description": "Diese Flows haben Ausführungen, die gescheitert und noch nicht als erledigt markiert sind.",
+                        "solution": "Den Flow öffnen, im Reiter „Verlauf“ den Fehler ansehen und ihn als erledigt markieren."
+                    }
+                }
+            }
         }
     }
 }
