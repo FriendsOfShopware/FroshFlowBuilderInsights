@@ -10,10 +10,17 @@
             },
             "state": {
                 "success": "Successful",
-                "error": "Failed"
+                "error": "Failed",
+                "resolved": "Resolved"
             },
             "actions": {
-                "showDetails": "Show details"
+                "showDetails": "Show details",
+                "markResolved": "Mark as resolved",
+                "markAllResolved": "Mark error as resolved | Mark all {count} errors as resolved"
+            },
+            "notification": {
+                "resolved": "The errors are marked as resolved.",
+                "resolveFailed": "The errors could not be marked as resolved."
             }
         },
         "dataModal": {
@@ -23,6 +30,28 @@
             "errorLine": "Line",
             "errorFile": "File",
             "errorMessage": "Message"
+        }
+    },
+    "frosh-tools": {
+        "tabs": {
+            "index": {
+                "recommendations": {
+                    "flow-execution-failed": {
+                        "title": "Failed flow executions",
+                        "description": "At least one flow failed while it was executed. \"Current\" shows the number of errors, the list below the affected flows.",
+                        "solution": "Open the flow from the list and choose the tab \"History\". \"Show details\" shows the error. Once it is checked or fixed, choose \"Mark as resolved\" or \"Mark all errors as resolved\" and the warning is gone."
+                    }
+                }
+            },
+            "data-integrity": {
+                "recommendations": {
+                    "flow-execution-failed": {
+                        "title": "Flows with failed executions",
+                        "description": "These flows have executions that failed and are not marked as resolved yet.",
+                        "solution": "Open the flow, check the error in the tab \"History\" and mark it as resolved."
+                    }
+                }
+            }
         }
     }
 }

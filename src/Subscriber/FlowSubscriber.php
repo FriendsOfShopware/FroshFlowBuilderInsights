@@ -18,6 +18,8 @@ class FlowSubscriber implements EventSubscriberInterface
 {
     public const FLOW_STATE_SUCCESS = 'success';
     public const FLOW_STATE_ERROR = 'error';
+    /** A failed execution that an admin has checked and marked as resolved. */
+    public const FLOW_STATE_RESOLVED = 'resolved';
 
     /**
      * @param EntityRepository<FlowStateCollection> $flowStateRepo
